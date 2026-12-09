@@ -98,7 +98,7 @@ The [reproduction guide](docs/REPRODUCE.md) covers dependencies, the device tree
 
 ## Contributions
 
-OpenAI Codex assisted with build and runtime portability, verification, documentation, and release preparation.
+[OpenAI Codex](https://github.com/codex) assisted with build and runtime portability, verification, documentation, and release preparation.
 
 ## License
 
