@@ -1,0 +1,123 @@
+PL image loaded 4045568 bytes
+[ctx] requesting 256 tokens -> 16 blocks, rope table 256
+[*] Initializing Qwen3.5-0.8B Real Hardware Engine...
+[*] Loading NEON SIMD Accelerated Kernel Library...
+[*] Loading 64K C-BPE Tokenizer from /mnt/qwen/tokenizer_64k.bin...
+[*] Memmapping 128MB 64K Embedding Matrix from /mnt/qwen/embedding_64k.bin...
+[*] Memmapping 614MB 24-Layer BFP8 Weights Matrix from /mnt/qwen/qwen35_weights_64k.bin...
+[*] Parsing Model Architecture Manifest (320 Tensors) from /mnt/qwen/qwen35_weights_64k_manifest.json...
+[*] Pre-loading Conv1D and RMSNormGated Weights for 18 Linear Layers...
+[*] Initializing PagedAttention Dynamic Memory Pool (16 Blocks / 256 Context / 6.0 MB)...
+[PL clocks] core_mhz=125 hp_mhz=166.667
+[init PL] weight_setup_ms=17841.7
+[init PL] Q8 output head in reserved DDR
+[*] Engine Initialized! Ready for 100% Real Neural Network Inference.
+
+[init] engine ready in 21.899 s
+PL projection model.language_model.layers.13.mlp.gate_proj.weight 3584x1024 max_abs=0 projection_ms=5.670
+PL projection model.language_model.layers.4.mlp.down_proj.weight 1024x3584 max_abs=0 projection_ms=5.775
+PL projection model.language_model.layers.5.linear_attn.out_proj.weight 1024x2048 max_abs=0 projection_ms=3.340
+Resident Gate/Up row slices are bit-exact
+PL counters {'hp2_bytes': 12058624, 'hp0_requests': 67084, 'compute_cycles': 4524746, 'hp0_bytes': 12443648, 'read_compute_cycles': 1179872, 'hp2_requests': 47104}
+[profile] ChatML input tokens 22
+[turn] feeding 22 new tokens (1 turns, 0/256 tok in KV, think=off), reply budget 6
+[attn] C attn_post enabled (rmsnorm sum mode 0)
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=92682250 read_compute_cycles=24331846 launches=150 projection_ms=833.4 pack_ms=225.8 result_copy_ms=300.1 result_bytes=34025472 linear_cpu_ms=888.4 gdn_batch_ms=505.5 attn_cpu_ms=156.4 swiglu_ms=0.0 gdn_with_compute_cycles=11195875 pack_with_compute_cycles=0
+[prefill] 2551.4 ms for 22 new tokens, 0 cached
+[PL switch] decode ms=89.7
+[Q8 PL head] ms=130.9
+[LM head] topk_ms=131.1
+Hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27833667 read_compute_cycles=21070181 launches=150 projection_ms=237.1 pack_ms=34.6 result_copy_ms=26.8 result_bytes=1597440 linear_cpu_ms=73.6 gdn_batch_ms=0.0 attn_cpu_ms=8.5 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.3
+[LM head] topk_ms=37.5
+![prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27841522 read_compute_cycles=21063173 launches=150 projection_ms=237.4 pack_ms=35.2 result_copy_ms=27.2 result_bytes=1597440 linear_cpu_ms=74.3 gdn_batch_ms=0.0 attn_cpu_ms=8.9 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.5
+[LM head] topk_ms=37.7
+ How[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27841057 read_compute_cycles=21075355 launches=150 projection_ms=237.5 pack_ms=35.1 result_copy_ms=27.3 result_bytes=1597440 linear_cpu_ms=74.6 gdn_batch_ms=0.0 attn_cpu_ms=8.9 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.3
+[LM head] topk_ms=37.4
+ can[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27852633 read_compute_cycles=21069468 launches=150 projection_ms=237.5 pack_ms=34.5 result_copy_ms=27.2 result_bytes=1597440 linear_cpu_ms=73.0 gdn_batch_ms=0.0 attn_cpu_ms=9.1 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.3
+[LM head] topk_ms=37.5
+ I[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27840383 read_compute_cycles=21067609 launches=150 projection_ms=237.2 pack_ms=34.7 result_copy_ms=27.0 result_bytes=1597440 linear_cpu_ms=73.1 gdn_batch_ms=0.0 attn_cpu_ms=9.1 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.3
+[LM head] topk_ms=37.5
+ help
+[ttft] first 2683.9 ms, visible 2684.3 ms
+[gen] 6 tokens in 2427.1 ms after prefill (5 decode steps)
+[decode] 458.8 ms per token (2.179 tokens/s across 5 steps)
+[decode] first 454.6 ms, following 459.9 ms/token across 4 steps
+[gen] unique ids 6/6
+[gen] stop: max budget reached (6 tokens) -- answer may be cut
+[gen] ids = [9378, 0, 2491, 627, 352, 1435]
+[gen] utf8 = 48 65 6C 6C 6F 21 20 48 6F 77 20 63 61 6E 20 49 20 68 65 6C 70
+[gen] ascii-safe = 'Hello! How can I help'
+[profile] validated 6 output tokens
+[profile] ChatML input tokens 64
+[turn] feeding 64 new tokens (1 turns, 0/256 tok in KV, think=off), reply budget 6
+[PL switch] prefill ms=76.7
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=252034243 read_compute_cycles=24649533 launches=196 projection_ms=2114.7 pack_ms=945.5 result_copy_ms=490.3 result_bytes=56676352 linear_cpu_ms=2440.7 gdn_batch_ms=1352.0 attn_cpu_ms=515.9 swiglu_ms=0.0 gdn_with_compute_cycles=33259004 pack_with_compute_cycles=44464833
+[prefill] 6421.5 ms for 64 new tokens, 0 cached
+[PL switch] decode ms=73.9
+[Q8 PL head] ms=111.6
+[LM head] topk_ms=111.8
+Hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27835583 read_compute_cycles=21050273 launches=150 projection_ms=237.1 pack_ms=34.6 result_copy_ms=26.7 result_bytes=1597440 linear_cpu_ms=73.0 gdn_batch_ms=0.0 attn_cpu_ms=11.1 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.2
+[LM head] topk_ms=37.4
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27841094 read_compute_cycles=21070613 launches=150 projection_ms=237.6 pack_ms=35.5 result_copy_ms=28.2 result_bytes=1597440 linear_cpu_ms=73.6 gdn_batch_ms=0.0 attn_cpu_ms=10.8 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.4
+[LM head] topk_ms=37.6
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27848109 read_compute_cycles=21064578 launches=150 projection_ms=237.7 pack_ms=35.9 result_copy_ms=27.7 result_bytes=1597440 linear_cpu_ms=73.2 gdn_batch_ms=0.0 attn_cpu_ms=11.0 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.4
+[LM head] topk_ms=37.6
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27838090 read_compute_cycles=21060326 launches=150 projection_ms=237.5 pack_ms=35.8 result_copy_ms=27.8 result_bytes=1597440 linear_cpu_ms=73.6 gdn_batch_ms=0.0 attn_cpu_ms=11.3 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.3
+[LM head] topk_ms=37.5
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27837908 read_compute_cycles=21056539 launches=150 projection_ms=237.2 pack_ms=35.0 result_copy_ms=27.0 result_bytes=1597440 linear_cpu_ms=73.0 gdn_batch_ms=0.0 attn_cpu_ms=11.6 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.4
+[LM head] topk_ms=37.6
+ hello
+[ttft] first 6540.8 ms, visible 6541.0 ms
+[gen] 6 tokens in 2419.7 ms after prefill (5 decode steps)
+[decode] 461.3 ms per token (2.168 tokens/s across 5 steps)
+[decode] first 456.5 ms, following 462.5 ms/token across 4 steps
+[gen] unique ids 2/6
+[gen] stop: max budget reached (6 tokens) -- answer may be cut
+[gen] ids = [9378, 22903, 22903, 22903, 22903, 22903]
+[gen] utf8 = 48 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F
+[gen] ascii-safe = 'Hello hello hello hello hello hello'
+[profile] validated 6 output tokens
+[profile] continuation with 69 cached tokens
+[turn] feeding 18 new tokens (3 turns, 69/256 tok in KV, think=off), reply budget 6
+[PL switch] prefill ms=74.6
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=92656113 read_compute_cycles=24284459 launches=150 projection_ms=831.1 pack_ms=189.1 result_copy_ms=237.1 result_bytes=27848704 linear_cpu_ms=737.5 gdn_batch_ms=439.6 attn_cpu_ms=174.0 swiglu_ms=0.0 gdn_with_compute_cycles=10878809 pack_with_compute_cycles=0
+[prefill] 2216.9 ms for 18 new tokens, 0 cached
+[PL switch] decode ms=75.7
+[Q8 PL head] ms=113.4
+[LM head] topk_ms=113.6
+Hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27847461 read_compute_cycles=21063050 launches=150 projection_ms=237.9 pack_ms=36.1 result_copy_ms=27.7 result_bytes=1597440 linear_cpu_ms=73.4 gdn_batch_ms=0.0 attn_cpu_ms=12.8 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.4
+[LM head] topk_ms=37.6
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27843433 read_compute_cycles=21068568 launches=150 projection_ms=237.6 pack_ms=35.9 result_copy_ms=27.7 result_bytes=1597440 linear_cpu_ms=73.0 gdn_batch_ms=0.0 attn_cpu_ms=12.6 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.4
+[LM head] topk_ms=37.6
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27833779 read_compute_cycles=21055620 launches=150 projection_ms=237.3 pack_ms=35.4 result_copy_ms=27.4 result_bytes=1597440 linear_cpu_ms=73.9 gdn_batch_ms=0.0 attn_cpu_ms=12.6 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.2
+[LM head] topk_ms=37.4
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27835805 read_compute_cycles=21069646 launches=150 projection_ms=237.4 pack_ms=35.4 result_copy_ms=27.4 result_bytes=1597440 linear_cpu_ms=74.8 gdn_batch_ms=0.0 attn_cpu_ms=12.7 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.5
+[LM head] topk_ms=37.7
+ hello[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27846090 read_compute_cycles=21060367 launches=150 projection_ms=237.6 pack_ms=35.9 result_copy_ms=28.3 result_bytes=1597440 linear_cpu_ms=73.1 gdn_batch_ms=0.0 attn_cpu_ms=13.0 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[Q8 PL head] ms=37.4
+[LM head] topk_ms=37.6
+
+[ttft] first 2331.8 ms, visible 2332.0 ms
+[gen] 5 tokens in 2444.2 ms after prefill (5 decode steps)
+[decode] 465.8 ms per token (2.147 tokens/s across 5 steps)
+[decode] first 469.8 ms, following 464.8 ms/token across 4 steps
+[gen] unique ids 2/5
+[gen] stop: <|im_end|> (natural end of answer, not truncated)
+[gen] ids = [9378, 22903, 22903, 22903, 22903]
+[gen] utf8 = 48 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F 20 68 65 6C 6C 6F
+[gen] ascii-safe = 'Hello hello hello hello hello'
+[profile] confirmed KV prefix across two hybrid turns

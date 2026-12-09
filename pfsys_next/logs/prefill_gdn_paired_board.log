@@ -1,0 +1,13 @@
+8 1201.6014860000723 1.67638e-08 7.45058e-09
+16 1145.0320579997424 1.67638e-08 7.45058e-09
+32 1162.9604889999428 1.49012e-08 9.31323e-09
+64 1287.8972039998189 1.67638e-08 9.31323e-09
+native C ms=99.74
+chunk C 8 (64,) recurrent=100.08 ms chunk=77.14 ms out=1.86e-08 state=9.31e-09
+chunk C 8 (22, 19, 23) recurrent=97.42 ms chunk=82.03 ms out=1.68e-08 state=9.31e-09
+chunk C 16 (64,) recurrent=99.50 ms chunk=76.63 ms out=1.68e-08 state=9.31e-09
+chunk C 16 (22, 19, 23) recurrent=97.49 ms chunk=81.77 ms out=1.68e-08 state=9.31e-09
+chunk C 32 (64,) recurrent=99.47 ms chunk=90.63 ms out=1.86e-08 state=1.02e-08
+chunk C 32 (22, 19, 23) recurrent=97.35 ms chunk=83.31 ms out=1.68e-08 state=1.12e-08
+chunk C 64 (64,) recurrent=99.55 ms chunk=132.11 ms out=1.68e-08 state=1.12e-08
+chunk C 64 (22, 19, 23) recurrent=97.52 ms chunk=83.59 ms out=1.68e-08 state=1.12e-08

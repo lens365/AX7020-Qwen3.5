@@ -1,0 +1,40 @@
+[ctx] requesting 256 tokens -> 16 blocks, rope table 256
+[*] Initializing Qwen3.5-0.8B Real Hardware Engine...
+[*] Loading NEON SIMD Accelerated Kernel Library...
+[*] Loading 64K C-BPE Tokenizer from /mnt/qwen/tokenizer_64k.bin...
+[*] Memmapping 128MB 64K Embedding Matrix from /mnt/qwen/embedding_64k.bin...
+[*] Memmapping 614MB 24-Layer BFP8 Weights Matrix from /mnt/qwen/qwen35_weights_64k.bin...
+[*] Parsing Model Architecture Manifest (320 Tensors) from /mnt/qwen/qwen35_weights_64k_manifest.json...
+[*] Pre-loading Conv1D and RMSNormGated Weights for 18 Linear Layers...
+[*] Initializing PagedAttention Dynamic Memory Pool (16 Blocks / 256 Context / 6.0 MB)...
+[PL clocks] core_mhz=125 hp_mhz=166.667
+[PL switch] prefill ms=73.9
+[init PL] weight_setup_ms=19482.5
+[init PL] head_warm_ms=3047.3 head_pinned=True
+[*] Engine Initialized! Ready for 100% Real Neural Network Inference.
+
+[init] engine ready in 24.012 s
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=182621926 read_compute_cycles=24645413 launches=150 projection_ms=1525.3 pack_ms=419.7 result_copy_ms=583.2 result_bytes=66453504 linear_cpu_ms=1968.9 gdn_batch_ms=1263.6 attn_cpu_ms=328.0 swiglu_ms=0.0 gdn_with_compute_cycles=22522005 pack_with_compute_cycles=0
+[PL switch] decode ms=83.8
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27958261 read_compute_cycles=20976017 launches=150 projection_ms=238.6 pack_ms=36.7 result_copy_ms=28.8 result_bytes=1597440 linear_cpu_ms=75.0 gdn_batch_ms=0.0 attn_cpu_ms=11.9 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27954508 read_compute_cycles=20971066 launches=150 projection_ms=238.5 pack_ms=37.2 result_copy_ms=28.7 result_bytes=1597440 linear_cpu_ms=76.1 gdn_batch_ms=0.0 attn_cpu_ms=11.8 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27957495 read_compute_cycles=20977365 launches=150 projection_ms=238.7 pack_ms=36.6 result_copy_ms=28.8 result_bytes=1597440 linear_cpu_ms=75.8 gdn_batch_ms=0.0 attn_cpu_ms=11.8 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27950866 read_compute_cycles=20979913 launches=150 projection_ms=238.6 pack_ms=37.2 result_copy_ms=28.9 result_bytes=1597440 linear_cpu_ms=75.9 gdn_batch_ms=0.0 attn_cpu_ms=12.0 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27962064 read_compute_cycles=20972970 launches=150 projection_ms=238.6 pack_ms=37.0 result_copy_ms=29.0 result_bytes=1597440 linear_cpu_ms=75.3 gdn_batch_ms=0.0 attn_cpu_ms=12.1 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27953377 read_compute_cycles=20959644 launches=150 projection_ms=238.6 pack_ms=36.9 result_copy_ms=29.0 result_bytes=1597440 linear_cpu_ms=75.0 gdn_batch_ms=0.0 attn_cpu_ms=12.7 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27957170 read_compute_cycles=20984845 launches=150 projection_ms=238.6 pack_ms=36.7 result_copy_ms=29.0 result_bytes=1597440 linear_cpu_ms=74.3 gdn_batch_ms=0.0 attn_cpu_ms=12.5 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27953736 read_compute_cycles=20971614 launches=150 projection_ms=238.6 pack_ms=36.8 result_copy_ms=28.7 result_bytes=1597440 linear_cpu_ms=76.0 gdn_batch_ms=0.0 attn_cpu_ms=12.7 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[PL switch] prefill ms=74.6
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=182621583 read_compute_cycles=24653779 launches=150 projection_ms=1518.4 pack_ms=418.6 result_copy_ms=587.9 result_bytes=66453504 linear_cpu_ms=1993.4 gdn_batch_ms=1273.4 attn_cpu_ms=311.9 swiglu_ms=0.0 gdn_with_compute_cycles=21712859 pack_with_compute_cycles=0
+[PL switch] verify ms=75.4
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=76506049 read_compute_cycles=23931625 launches=150 projection_ms=631.5 pack_ms=105.8 result_copy_ms=116.4 result_bytes=12779520 linear_cpu_ms=410.4 gdn_batch_ms=225.5 attn_cpu_ms=91.8 swiglu_ms=0.0 gdn_with_compute_cycles=8782648 pack_with_compute_cycles=0
+Verified 8 positions in one weight scan, HP bytes=504987648, PL projection=631.5 ms
+[PL switch] prefill ms=74.6
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=182621510 read_compute_cycles=24639725 launches=150 projection_ms=1518.2 pack_ms=418.6 result_copy_ms=583.2 result_bytes=66453504 linear_cpu_ms=1988.5 gdn_batch_ms=1277.8 attn_cpu_ms=310.2 swiglu_ms=0.0 gdn_with_compute_cycles=22234045 pack_with_compute_cycles=0
+[PL switch] verify ms=73.6
+[prefill PL] hp0_requests=1370400 hp0_bytes=256475136 hp2_requests=970752 hp2_bytes=248512512 compute_cycles=76496334 read_compute_cycles=23922295 launches=150 projection_ms=630.8 pack_ms=105.1 result_copy_ms=116.7 result_bytes=12779520 linear_cpu_ms=404.6 gdn_batch_ms=223.5 attn_cpu_ms=91.8 swiglu_ms=0.0 gdn_with_compute_cycles=8559113 pack_with_compute_cycles=0
+[prefill PL] hp0_requests=1323284 hp0_bytes=247545856 hp2_requests=936960 hp2_bytes=239861760 compute_cycles=73409453 read_compute_cycles=22974239 launches=145 projection_ms=597.2 pack_ms=35.3 result_copy_ms=25.8 result_bytes=1544192 linear_cpu_ms=74.4 gdn_batch_ms=0.0 attn_cpu_ms=10.1 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+[PL switch] decode ms=73.4
+[prefill PL] hp0_requests=242688 hp0_bytes=248512512 hp2_requests=242688 hp2_bytes=248512512 compute_cycles=27960062 read_compute_cycles=20969518 launches=150 projection_ms=238.7 pack_ms=37.0 result_copy_ms=28.9 result_bytes=1597440 linear_cpu_ms=74.4 gdn_batch_ms=0.0 attn_cpu_ms=11.8 swiglu_ms=0.0 gdn_with_compute_cycles=0 pack_with_compute_cycles=0
+Lookup draft available=False prefix_replay_verified=True
+Greedy serial 8=4.675s unanimous draft=1.976s rejected draft=2.419s

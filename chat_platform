@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export QWEN_DATA_DIR="${QWEN_DATA_DIR:-$repo/artifacts}"
+export QWEN_BITSTREAM_DIR="${QWEN_BITSTREAM_DIR:-$repo/bitstreams}"
+export QWEN_CPU_ONLY=1 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
+if [ "${QWEN_PL:-0}" = 1 ]; then
+    export QWEN_PL_HYBRID="${QWEN_PL_HYBRID:-1}" QWEN_PIN_HEAD="${QWEN_PIN_HEAD:-1}"
+    export QWEN_HEAD_Q8="${QWEN_HEAD_Q8:-1}" QWEN_PL_PINGPONG="${QWEN_PL_PINGPONG:-resident}"
+    export QWEN_PL_PACK_FFN="${QWEN_PL_PACK_FFN:-1}" QWEN_PL_BACKGROUND_WAIT="${QWEN_PL_BACKGROUND_WAIT:-1}"
+    export QWEN_PL_PREFILL_NEXT="${QWEN_PL_PREFILL_NEXT:-auto}"
+    export QWEN_PL_Q8_HEAD="${QWEN_PL_Q8_HEAD:-auto}"
+fi
+exec python3 -u "$repo/pfsys_next/runtime/chat_v3.py" "$@"

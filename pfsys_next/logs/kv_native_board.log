@@ -1,0 +1,14 @@
+=== qwen_attn self test (NEON=1) ===
+case blocks=4 T=  16 bs=16 H=8/2 D=256  max_abs=5.960e-08 max_rel=1.333e-04  PASS
+case blocks=1 T=   7 bs=16 H=8/2 D=256  max_abs=5.960e-08 max_rel=1.461e-03  PASS
+case blocks=4 T=  33 bs=16 H=8/2 D=256  max_abs=4.470e-08 max_rel=3.135e-04  PASS
+case blocks=34 T= 544 bs=16 H=8/2 D=256  max_abs=2.608e-08 max_rel=1.615e-04  PASS
+case blocks=128 T=2048 bs=16 H=8/2 D=256  max_abs=1.676e-08 max_rel=2.393e-04  PASS
+case blocks=256 T=4096 bs=16 H=8/2 D=256  max_abs=1.024e-08 max_rel=5.469e-04  PASS
+prefill across 2048 with append-only prefix and remapped pages: PASS
+=== ALL PASS (0 failures) ===
+T=64 six layers old=4.46 ms new=3.82 ms bit-exact
+T=512 six layers old=45.50 ms new=26.86 ms bit-exact
+T=2048 six layers old=203.80 ms new=105.08 ms bit-exact
+T=2049 six layers old=203.96 ms new=105.13 ms bit-exact
+T=4096 six layers old=420.89 ms new=209.68 ms bit-exact

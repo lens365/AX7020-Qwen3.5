@@ -1,0 +1,4 @@
+distinct xscale: raw block dots +320 and -320, result -60
+verified 64 x 1024, 22 tokens, 1408 results
+verified 64 x 1024, 64 tokens, 4096 results
+verified 3 x 3584, 17 tokens, 51 results
