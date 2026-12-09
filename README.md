@@ -96,6 +96,10 @@ The [reproduction guide](docs/REPRODUCE.md) covers dependencies, the device tree
 - PL execution requires the AX7020 boot configuration. When expanding the DMA window, update the Linux memory settings and the device tree together so the physical regions stay disjoint. [Board setup](docs/REPRODUCE.md)
 - The 64K vocabulary favors common Chinese, English, and code tokens. Some characters or symbols may change during an encode/decode round trip. [Model artifacts](docs/REPRODUCE.md#生成模型文件)
 
+## Contributions
+
+OpenAI Codex assisted with build and runtime portability, verification, documentation, and release preparation.
+
 ## License
 
 Original project code is licensed under the [Apache License 2.0](LICENSE). Third-party components retain their original terms. The included bitstreams target the AX7020 and are subject to the [AMD tools license terms](https://download.amd.com/docnav/documents/eula/end-user-license-agreement_2026.1.pdf). Obtain the checkpoint from the [upstream Qwen3.5-0.8B model repository](https://huggingface.co/Qwen/Qwen3.5-0.8B).
