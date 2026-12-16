@@ -2,7 +2,7 @@
 
 Post-route implementation summaries for the active 125 MHz ALINX AX7020 (`xc7z020clg400-2`) bitstreams, generated with Vivado `v.2026.1` (`clk_fpga_0 = 125.000 MHz`, `clk_fpga_1 = 166.667 MHz`).
 
-The four raw utilization reports remain in this directory. Full per-path `timing_summary_routed.rpt` and `bus_skew_routed.rpt` dumps are archived in `evidence-reports.zip` on [GitHub Releases (`v1.0.0`)](https://github.com/lens365/AX7020-Qwen3-5/releases/tag/v1.0.0).
+The four raw utilization reports remain in this directory. Full per-path `timing_summary_routed.rpt` and `bus_skew_routed.rpt` dumps are archived in `evidence-reports.zip` on [GitHub Releases (`v1.0.0`)](https://github.com/lens365/AX7020-Qwen3.5/releases/tag/v1.0.0).
 
 ## Timing & Bus Skew (0 Failing Endpoints Across All Designs)
 

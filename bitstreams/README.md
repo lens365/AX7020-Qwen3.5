@@ -5,10 +5,10 @@ Prebuilt 125 MHz PL bitstreams (`xc7z020clg400-2`) are distributed via GitHub Re
 Download all five `.bit` files into this directory before running PL inference on the board:
 
 ```sh
-gh release download v1.0.0 -R lens365/AX7020-Qwen3-5 -p '*.bit' -D bitstreams
+gh release download v1.0.0 -R lens365/AX7020-Qwen3.5 -p '*.bit' -D bitstreams
 ```
 
-Or download individually from [GitHub Releases](https://github.com/lens365/AX7020-Qwen3-5/releases/tag/v1.0.0):
+Or download individually from [GitHub Releases](https://github.com/lens365/AX7020-Qwen3.5/releases/tag/v1.0.0):
 
 | Bitstream | Role | Source |
 | --- | --- | --- |

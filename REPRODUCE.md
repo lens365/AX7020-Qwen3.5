@@ -34,10 +34,10 @@ sh ./chat_platform --ctx 256
 
 启用 PL 前，使用包含 [Qwen 设备树片段](pfsys_next/runtime/ax7020-prefill.dtsi) 的 AX7020 测试启动配置，保证 DMA 窗口不与 Linux System RAM 重叠。片段给出 512 MiB 的临时布局，配合 `mem=512M clk_ignore_unused`。完整把 Q8 Head 放进 PL 还需要更大的高位 DMA 窗口。历史实板配置为 `mem=464M` 和 `qwen,dma-window = <0x1d000000 0x23000000>;`，地址必须与片段中的启动参数一起匹配。小窗口会自动选 ARM Q8 Head。PL 模式需要能访问 `/dev/mem` 和 `/dev/xdevcfg` 的账户，由该 AX7020 的启动固件配置 125 MHz FCLK0 和 166.667 MHz FCLK1。
 
-预编译的 125 MHz 位流托管在 [GitHub Releases (`v1.0.0`)](https://github.com/lens365/AX7020-Qwen3-5/releases/tag/v1.0.0)，下载到 [bitstreams](bitstreams/README.md) 目录后再加载运行：
+预编译的 125 MHz 位流托管在 [GitHub Releases (`v1.0.0`)](https://github.com/lens365/AX7020-Qwen3.5/releases/tag/v1.0.0)，下载到 [bitstreams](bitstreams/README.md) 目录后再加载运行：
 
 ```sh
-gh release download v1.0.0 -R lens365/AX7020-Qwen3-5 -p '*.bit' -D bitstreams
+gh release download v1.0.0 -R lens365/AX7020-Qwen3.5 -p '*.bit' -D bitstreams
 python3 pfsys_next/runtime/program_pl.py bitstreams/prefill_fifo125.bit
 QWEN_PL=1 sh ./chat_platform --ctx 4096
 ```

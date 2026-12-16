@@ -53,11 +53,11 @@ ChatML / Tokenizer / Gated DeltaNet / Paged Attention / Sampling
 
 ## 4. Build and run
 
-Place the Qwen3.5-0.8B model snapshot in `model/` on the build machine, export the board artifacts, and download the prebuilt 125 MHz bitstreams from [GitHub Releases](https://github.com/lens365/AX7020-Qwen3-5/releases/tag/v1.0.0) into `bitstreams/`:
+Place the Qwen3.5-0.8B model snapshot in `model/` on the build machine, export the board artifacts, and download the prebuilt 125 MHz bitstreams from [GitHub Releases](https://github.com/lens365/AX7020-Qwen3.5/releases/tag/v1.0.0) into `bitstreams/`:
 
 ```sh
 python tools/export_model.py --model model --output artifacts
-gh release download v1.0.0 -R lens365/AX7020-Qwen3-5 -p '*.bit' -D bitstreams
+gh release download v1.0.0 -R lens365/AX7020-Qwen3.5 -p '*.bit' -D bitstreams
 ```
 
 Copy the repository (with `bitstreams/*.bit`) and the exported `artifacts/` to the AX7020. After booting with the required device tree, DMA window, and clocks, run these commands from the repository root:
