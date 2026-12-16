@@ -5,7 +5,7 @@
 
 ## 生成模型文件
 
-在构建机安装 Python 3、NumPy、PyTorch、Transformers 和 Safetensors。下载 [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) 的模型快照到 `model/`，保留 tokenizer 文件、配置、索引和 safetensors 分片。在发布目录中执行：
+安装 Python 3、NumPy、PyTorch、Transformers 和 Safetensors。下载 [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) 的模型权重到 `model/`，保留 tokenizer 文件、配置、索引和 safetensors 分片。在发布目录中执行：
 
 ```sh
 python tools/export_model.py --model model --output artifacts
