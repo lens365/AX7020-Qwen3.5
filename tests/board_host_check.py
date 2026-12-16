@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 os.environ.setdefault('OMP_NUM_THREADS', '2')
-kernels = ctypes.CDLL(str(Path(__file__).resolve().with_name('libqwen_kernels.so')))
+kernels = ctypes.CDLL(str(Path(__file__).resolve().parents[1] / 'pfsys_next' / 'runtime' / 'libqwen_kernels.so'))
 single = kernels.gdn_recurrent_step
 single.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_int] * 2
 single.restype = None

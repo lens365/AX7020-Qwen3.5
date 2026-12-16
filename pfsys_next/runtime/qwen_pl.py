@@ -141,13 +141,12 @@ class PrefillPL:
             if hybrid:
                 self._clocks = mmap.mmap(fd, 0x1000, access=mmap.ACCESS_READ, offset=0xF8000000)
                 self._hybrid_core = self._check_hybrid_clocks()
-                files = ('prefill125_existing.bit', 'decode125.bit') if self._hybrid_core == 125 else (
-                    'pfphase3_100.bit', 'pfdecode.bit')
+                if self._hybrid_core != 125:
+                    raise RuntimeError('Hybrid mode requires a 125 MHz FCLK0 PL clock')
+                files = ('prefill125_existing.bit', 'decode125.bit')
                 prefill_signature = ids[b'qwen,pfphase3']
                 decode_signature = ids[b'qwen,pfdecode']
-                if (self.extended_decode or prefill_next in ('1', 'paired') or self.verify8) and self._hybrid_core != 125:
-                    raise RuntimeError('Experimental PL images require the verified 125 MHz clock')
-                if self._hybrid_core == 125 and prefill_next in ('1', 'auto'):
+                if prefill_next in ('1', 'auto'):
                     files = ('prefill_fifo125.bit', files[1])
                     prefill_signature = 0x50463350
                 if prefill_next == 'paired':
@@ -167,7 +166,7 @@ class PrefillPL:
                     False: (prefill_signature, read_payload(here / files[0])),
                     True: (decode_signature, read_payload(here / files[1])),
                 }
-                if self._hybrid_core == 125 and prefill_next == 'auto':
+                if prefill_next == 'auto':
                     paired = here / 'prefill8_paired125.bit'
                     if paired.is_file():
                         self._payloads['paired'] = (0x50463850, read_payload(paired))

@@ -34,7 +34,9 @@ for block in (8, 16, 32, 64):
 if '--board' in __import__('sys').argv:
     import ctypes as c
     import os
-    lib = c.CDLL(os.environ.get('QWEN_GDN_CHECK_LIB', './libqwen_kernels.so'))
+    from pathlib import Path
+    default_lib = Path(__file__).resolve().parents[1] / 'pfsys_next' / 'runtime' / 'libqwen_kernels.so'
+    lib = c.CDLL(os.environ.get('QWEN_GDN_CHECK_LIB', str(default_lib)))
     c_fn = lib.qwen_gdn_prefill
     c_fn.argtypes = [c.c_void_p] * 5 + [c.c_int]
     c_fn.restype = None

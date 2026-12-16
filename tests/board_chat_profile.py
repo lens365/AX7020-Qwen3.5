@@ -1,5 +1,9 @@
 """Profile two exact ChatML prompt sizes on a single initialized AX7020 runtime."""
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pfsys_next' / 'runtime'))
 
 os.environ.setdefault("QWEN_DEBUG", "1")
 from board_projection_check import check

@@ -1,6 +1,10 @@
 """Check greedy verification and rejection against the live single-token runner."""
+import sys
 import time
+from pathlib import Path
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pfsys_next' / 'runtime'))
 from chat_v3 import IM_END, Session, load_engine
 from prompt_lookup import draft_suffix
 

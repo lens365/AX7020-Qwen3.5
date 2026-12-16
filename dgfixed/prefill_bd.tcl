@@ -8,7 +8,7 @@ set repo [file join $here $build solution impl ip]
 if {![file isfile [file join $repo component.xml]]} {
     error "Build the pipelined HLS IP before generating the AX7020 bitstream"
 }
-source [file join $here ps7_params.tcl]
+source [file join $here .. tools ps7_params.tcl]
 set directory [file join $here hw]
 if {[info exists ::env(PREFILL_VIVADO_DIR)]} {
     set directory $::env(PREFILL_VIVADO_DIR)

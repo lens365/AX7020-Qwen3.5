@@ -26,7 +26,7 @@ On a synthetic 4,096-token input, the six C attention layers took 209.68 ms, dow
 | PL projection clock | 125 MHz |
 | Decode weight bandwidth | Approximately 1.97–2.09 GB/s of effective bandwidth over the full projection time |
 
-HP0 and HP2 access memory through separate DDR controller ports. The 150 BFP8 projection matrices total about 505 MB, with one shared exponent byte for every 64 INT8 weights. Weights remain in reserved DDR throughout the chat session. Prefill reuses weights across tokens in a batch, while decode distributes weight reads across both HP ports. [System design and measurements](docs/AX7020_FULL_SYSTEM_PLAN.md)
+HP0 and HP2 access memory through separate DDR controller ports. The 150 BFP8 projection matrices total about 505 MB, with one shared exponent byte for every 64 INT8 weights. Weights remain in reserved DDR throughout the chat session. Prefill reuses weights across tokens in a batch, while decode distributes weight reads across both HP ports. [Reproduction and board measurements](REPRODUCE.md)
 
 ## 3. Inference architecture
 
@@ -53,13 +53,14 @@ ChatML / Tokenizer / Gated DeltaNet / Paged Attention / Sampling
 
 ## 4. Build and run
 
-Place the Qwen3.5-0.8B model snapshot in `model/` on the build machine, then export the board artifacts:
+Place the Qwen3.5-0.8B model snapshot in `model/` on the build machine, export the board artifacts, and download the prebuilt 125 MHz bitstreams from [GitHub Releases](https://github.com/lens365/AX7020-Qwen3-5/releases/tag/v1.0.0) into `bitstreams/`:
 
 ```sh
 python tools/export_model.py --model model --output artifacts
+gh release download v1.0.0 -R lens365/AX7020-Qwen3-5 -p '*.bit' -D bitstreams
 ```
 
-Copy the release directory and the exported `artifacts/` to the AX7020. After booting with the required device tree, DMA window, and clocks, run these commands from the release directory:
+Copy the repository (with `bitstreams/*.bit`) and the exported `artifacts/` to the AX7020. After booting with the required device tree, DMA window, and clocks, run these commands from the repository root:
 
 ```sh
 make -C pfsys_next/runtime
@@ -67,16 +68,16 @@ python3 pfsys_next/runtime/program_pl.py bitstreams/prefill_fifo125.bit
 QWEN_PL=1 sh ./chat_platform --ctx 4096
 ```
 
-The [reproduction guide](docs/REPRODUCE.md) covers dependencies, the device tree, the DMA layout, and bitstream rebuild commands. Set `QWEN_DATA_DIR` or `QWEN_BITSTREAM_DIR` to use a different directory for model artifacts or bitstreams.
+The [reproduction guide](REPRODUCE.md) covers dependencies, the device tree, the DMA layout, and bitstream rebuild commands. Set `QWEN_DATA_DIR` or `QWEN_BITSTREAM_DIR` to use a different directory for model artifacts or bitstreams.
 
 | Directory | Contents |
 | --- | --- |
 | [pfsys_next/runtime](pfsys_next/runtime/) | Board chat application, inference runtime, C/NEON kernels, and PS–PL interface |
 | [pfsys_next/prefill_fifo](pfsys_next/prefill_fifo/) and [dgfixed](dgfixed/) | Prefill and decode HLS C++, build scripts, and performance counter RTL |
-| [rtl](rtl/) | Handwritten Verilog and the GEMM testbench |
-| [bitstreams](bitstreams/) | Prebuilt bitstreams for the AX7020 |
-| [tools](tools/) and [vocab](vocab/) | Model conversion and 64K vocabulary export |
-| `pfsys_next/logs/` and [evidence](evidence/) | Board measurements, timing reports, and resource utilization |
+| [bitstreams](bitstreams/) | Download instructions for prebuilt 125 MHz bitstreams (hosted on Releases) |
+| [tools](tools/) and [vocab](vocab/) | Model conversion, 64K vocabulary export, and shared Vivado `ps7_params.tcl` |
+| [tests](tests/) | On-board validation, profiling, and GDN chunk parity scripts |
+| `pfsys_next/logs/` and [evidence](evidence/SUMMARY.md) | Board measurements, Vivado utilization reports, and timing summary |
 
 ## 5. Design references
 
@@ -93,8 +94,8 @@ The [reproduction guide](docs/REPRODUCE.md) covers dependencies, the device tree
 
 ## 6. Limitations
 
-- PL execution requires the AX7020 boot configuration. When expanding the DMA window, update the Linux memory settings and the device tree together so the physical regions stay disjoint. [Board setup](docs/REPRODUCE.md)
-- The 64K vocabulary favors common Chinese, English, and code tokens. Some characters or symbols may change during an encode/decode round trip. [Model artifacts](docs/REPRODUCE.md#生成模型文件)
+- PL execution requires the AX7020 boot configuration. When expanding the DMA window, update the Linux memory settings and the device tree together so the physical regions stay disjoint. [Board setup](REPRODUCE.md)
+- The 64K vocabulary favors common Chinese, English, and code tokens. Some characters or symbols may change during an encode/decode round trip. [Model artifacts](REPRODUCE.md#生成模型文件)
 
 ## License
 
